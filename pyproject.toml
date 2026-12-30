@@ -1,0 +1,11 @@
+[project]
+name = "kindle-weather"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = [
+    "pillow>=10.0",
+    "requests>=2.31",
+]
+
+[tool.vercel]
+entrypoint = "api.dash:handler"
