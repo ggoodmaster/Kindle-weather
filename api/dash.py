@@ -257,6 +257,27 @@ def build_image():
     return img
 
 
+def app(environ, start_response):
+    """WSGI entrypoint (Vercel's current Python runtime). Any path returns the PNG."""
+    try:
+        img = build_image()
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        body = buf.getvalue()
+        start_response("200 OK", [
+            ("Content-Type", "image/png"),
+            ("Cache-Control", "no-store, max-age=0"),
+            ("Content-Length", str(len(body))),
+        ])
+    except Exception as e:  # noqa
+        body = ("render error: %r" % (e,)).encode()
+        start_response("500 Internal Server Error", [
+            ("Content-Type", "text/plain; charset=utf-8"),
+            ("Content-Length", str(len(body))),
+        ])
+    return [body]
+
+
 class handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:

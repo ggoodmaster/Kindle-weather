@@ -5,7 +5,8 @@ requires-python = ">=3.9"
 dependencies = [
     "pillow>=10.0",
     "requests>=2.31",
+    "tzdata>=2024.1",
 ]
 
 [tool.vercel]
-entrypoint = "api.dash:handler"
+entrypoint = "api.dash:app"
